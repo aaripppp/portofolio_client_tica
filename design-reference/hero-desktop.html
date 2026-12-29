@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tica. — Educator &amp; Learning Designer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'midnight': '#050711',
+            'midnight-elevated': '#0B1022',
+            'pearl': '#F8F7FC',
+            'pearl-elevated': '#FFFFFF',
+            'electric-lavender': '#C4B5FD',
+            'luminous-violet': '#8B5CF6',
+            'electric-blue': '#3B82F6',
+            'cyan-aura': '#38BDF8',
+          },
+          fontFamily: {
+            'display': ['"Syne"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Cinematic Midnight Navy + Luminous Violet + Electric Blue Atmosphere */
+    .hero-atmosphere {
+      background:
+        radial-gradient(ellipse 65% 55% at 72% 42%, rgba(139, 92, 246, 0.14) 0%, rgba(59, 130, 246, 0.10) 45%, transparent 75%),
+        radial-gradient(ellipse 50% 50% at 18% 72%, rgba(196, 181, 253, 0.25) 0%, transparent 70%),
+        linear-gradient(160deg, #F8F7FC 0%, #F1EFFA 55%, #FAF9FE 100%);
+    }
+    html.dark .hero-atmosphere {
+      background:
+        radial-gradient(ellipse 65% 55% at 72% 42%, rgba(59, 130, 246, 0.24) 0%, rgba(139, 92, 246, 0.18) 42%, transparent 74%),
+        radial-gradient(ellipse 50% 50% at 18% 72%, rgba(139, 92, 246, 0.16) 0%, rgba(56, 189, 248, 0.06) 48%, transparent 75%),
+        linear-gradient(160deg, #050711 0%, #070B19 52%, #04060E 100%);
+    }
+
+    /* Liquid Glass Nav */
+    .liquid-glass-nav {
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.04),
+        0 20px 45px -15px rgba(3, 5, 14, 0.7);
+    }
+
+    /* Electric Lavender Gradient Typography */
+    @keyframes lavenderFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .electric-lavender-text {
+      background: linear-gradient(120deg, #F5F3FF 0%, #C4B5FD 32%, #8B5CF6 66%, #60A5FA 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: lavenderFlow 8s ease-in-out infinite;
+    }
+    html:not(.dark) .electric-lavender-text {
+      background: linear-gradient(120deg, #4C1D95 0%, #7C3AED 45%, #2563EB 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* 3D Lanyard Assembly Hanging From Above Viewport */
+    .lanyard-stage {
+      perspective: 1400px;
+    }
+    .lanyard-rig {
+      transform-origin: 50% -180px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .lanyard-rig:active {
+      cursor: grabbing;
+    }
+    .strap-weave {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.04) 0px,
+          rgba(255,255,255,0.04) 2px,
+          transparent 2px,
+          transparent 5px
+        ),
+        linear-gradient(180deg, #0D1226 0%, #1B1638 55%, #2B1F56 100%);
+    }
+    .brushed-metal {
+      background: linear-gradient(135deg, #F8FAFC 0%, #94A3B8 32%, #E2E8F0 52%, #475569 78%, #CBD5E1 100%);
+    }
+    .holo-foil {
+      background: linear-gradient(
+        115deg,
+        transparent 15%,
+        rgba(196, 181, 253, 0.22) 32%,
+        rgba(56, 189, 248, 0.24) 46%,
+        rgba(255, 255, 255, 0.18) 54%,
+        rgba(139, 92, 246, 0.18) 68%,
+        transparent 85%
+      );
+      mix-blend-mode: screen;
+    }
+    .card-chassis {
+      box-shadow:
+        0 40px 90px -20px rgba(3, 5, 16, 0.88),
+        0 18px 40px -12px rgba(59, 130, 246, 0.24),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 0 rgba(196, 181, 253, 0.12);
+    }
+
+    /* Subtle floating particles */
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.35; }
+      50% { transform: translateY(-14px) translateX(6px); opacity: 0.85; }
+    }
+    .particle-dot {
+      animation: floatParticle 6s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .electric-lavender-text, .particle-dot { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-pearl dark:bg-midnight text-slate-900 dark:text-slate-50 font-body antialiased overflow-x-hidden selection:bg-luminous-violet/30" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Full-Viewport Cinematic Environment -->
+  <div class="relative min-h-[1024px] w-full overflow-hidden hero-atmosphere" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Flowing Dimensional Energy Waves, Topographic Lines & Particles -->
+    <div class="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
+      <svg class="w-full h-full" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="wave-grad-1" x1="0%" y1="50%" x2="100%" y2="30%">
+            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"></stop>
+            <stop offset="35%" stop-color="#A78BFA" stop-opacity="0.42"></stop>
+            <stop offset="70%" stop-color="#3B82F6" stop-opacity="0.48"></stop>
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"></stop>
+          </linearGradient>
+          <linearGradient id="wave-grad-2" x1="10%" y1="80%" x2="95%" y2="20%">
+            <stop offset="0%" stop-color="#3B82F6" stop-opacity="0"></stop>
+            <stop offset="45%" stop-color="#8B5CF6" stop-opacity="0.30"></stop>
+            <stop offset="85%" stop-color="#C4B5FD" stop-opacity="0.35"></stop>
+            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+
+        <!-- Flowing Dimensional Energy Waves connecting Left Typography to Right Lanyard -->
+        <path d="M-80 620C220 560 440 360 760 430C1040 490 1220 260 1520 210" stroke="url(#wave-grad-1)" stroke-width="1.8"></path>
+        <path d="M-80 655C240 595 460 395 780 465C1060 525 1240 295 1520 245" stroke="url(#wave-grad-2)" stroke-width="1.2"></path>
+        <path d="M-80 690C260 630 480 430 800 500C1080 560 1260 330 1520 280" stroke="url(#wave-grad-1)" stroke-width="0.75" opacity="0.65"></path>
+
+        <!-- Subtle Topographic Contour Lines -->
+        <g opacity="0.14" stroke="#94A3B8">
+          <ellipse cx="1060" cy="430" rx="440" ry="260" stroke-width="0.7"></ellipse>
+          <ellipse cx="1060" cy="430" rx="350" ry="200" stroke-width="0.6" stroke-dasharray="4 6"></ellipse>
+          <ellipse cx="1060" cy="430" rx="260" ry="145" stroke-width="0.5"></ellipse>
+          <path d="M-100 180C180 120 340 240 580 160" stroke-width="0.6"></path>
+          <path d="M-100 215C200 155 360 275 600 195" stroke-width="0.5"></path>
+        </g>
+
+        <!-- Restrained Atmospheric Particles -->
+        <circle cx="310" cy="240" r="1.8" fill="#C4B5FD" class="particle-dot"></circle>
+        <circle cx="640" cy="310" r="2" fill="#38BDF8" class="particle-dot" style="animation-delay: 1.4s;"></circle>
+        <circle cx="880" cy="680" r="1.6" fill="#A78BFA" class="particle-dot" style="animation-delay: 2.8s;"></circle>
+        <circle cx="1220" cy="210" r="2.2" fill="#60A5FA" class="particle-dot" style="animation-delay: 0.9s;"></circle>
+        <circle cx="520" cy="740" r="1.5" fill="#C4B5FD" class="particle-dot" style="animation-delay: 3.5s;"></circle>
+      </svg>
+    </div>
+
+    <!-- Floating Liquid-Glass Navigation Bar -->
+    <header class="fixed top-6 left-0 right-0 z-50 px-8 pointer-events-none">
+      <nav aria-label="Primary navigation" class="max-w-6xl mx-auto pointer-events-auto liquid-glass-nav rounded-full border border-slate-900/10 dark:border-white/15 bg-white/85 dark:bg-midnight-elevated/85 backdrop-blur-2xl px-6 py-2.5 flex items-center justify-between gap-6">
+        <!-- Minimal Custom Tica Wordmark -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-lavender rounded-full">
+          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-luminous-violet to-electric-blue shadow-sm shadow-luminous-violet/60"></span>
+          <span class="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white">Tica<span class="text-violet-700 dark:text-electric-lavender">.</span></span>
+        </a>
+
+        <!-- Clean Navigation Links -->
+        <ul class="hidden md:flex items-center gap-1" role="menubar">
+          <li>
+            <a href="#home" class="px-4 py-1.5 rounded-full text-sm font-medium bg-slate-900/10 dark:bg-white/10 text-slate-950 dark:text-white border border-slate-900/10 dark:border-white/15 inline-flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-electric-lavender"></span>
+              <span>Home</span>
+            </a>
+          </li>
+          <li><a href="#about" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition-colors">About</a></li>
+          <li><a href="#experience" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition-colors">Experience</a></li>
+          <li><a href="#portfolio" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition-colors">Portfolio</a></li>
+          <li><a href="#certificates" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition-colors">Certificates</a></li>
+          <li><a href="#contact" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition-colors">Contact</a></li>
+        </ul>
+
+        <!-- Theme Switcher & Download CV -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button id="theme-toggle" type="button" aria-label="Switch color theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-900/10 dark:border-white/15 bg-white/60 dark:bg-white/5 text-slate-800 dark:text-slate-200 hover:border-electric-lavender/60 transition-colors">
+            <span id="theme-icon" class="material-symbols-outlined text-lg" aria-hidden="true">light_mode</span>
+          </button>
+
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-midnight text-sm font-semibold whitespace-nowrap hover:opacity-90 transition-opacity">
+            <span>Download CV</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_downward</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Full-Screen Asymmetric Hero Composition -->
+    <main id="home" class="relative z-10 min-h-[1024px] max-w-6xl mx-auto px-8 pt-24 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Left: Expressive Oversized Typography & CTA -->
+      <div class="lg:col-span-7 flex flex-col gap-6 pt-8 lg:pt-0">
+        <div class="inline-flex items-center gap-3">
+          <span class="w-10 h-px bg-gradient-to-r from-luminous-violet to-electric-blue"></span>
+          <span class="font-mono text-xs uppercase tracking-widest text-violet-700 dark:text-electric-lavender">Educator &amp; Learning Designer</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-[112px] xl:text-[152px] leading-none tracking-tight select-none">
+          <span class="text-slate-900 dark:text-white">Tic</span><span class="electric-lavender-text">a.</span>
+        </h1>
+
+        <p class="font-display font-semibold text-2xl xl:text-3xl leading-snug text-slate-800 dark:text-slate-100 max-w-xl text-balance">
+          Designing human-centered learning experiences where clarity meets creative inquiry.
+        </p>
+
+        <p class="font-body text-base leading-relaxed text-slate-600 dark:text-slate-300/90 max-w-lg text-pretty">
+          Crafting structured curriculum frameworks, tactile learning media, and inclusive classroom experiences built to spark lasting curiosity.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#portfolio" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-violet-700 to-blue-700 text-white font-semibold text-sm tracking-wide shadow-lg shadow-luminous-violet/30 hover:-translate-y-0.5 transition-transform">
+            <span>View My Portfolio</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_outward</span>
+          </a>
+
+          <button type="button" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-slate-900/15 dark:border-white/20 bg-white/50 dark:bg-white/5 backdrop-blur-xl text-slate-900 dark:text-white font-semibold text-sm tracking-wide hover:border-electric-lavender/60 transition-colors">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">description</span>
+            <span>Download CV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Dominant Interactive 3D Lanyard Suspended Naturally From Above Viewport -->
+      <div class="lg:col-span-5 relative flex flex-col items-center justify-start lanyard-stage min-h-[580px]">
+        <!-- Suspended Rig anchored above viewport -->
+        <div id="lanyard-rig" class="lanyard-rig relative -mt-36 flex flex-col items-center" style="transform: rotateZ(-4deg) rotateY(-10deg) rotateX(4deg);">
+
+          <!-- Woven Lanyard Strap entering from off-screen top -->
+          <div class="w-12 h-56 strap-weave shadow-2xl border-x border-white/10 flex flex-col items-center justify-end pb-5 relative">
+            <span class="font-mono text-[11px] tracking-widest text-electric-lavender -rotate-90 whitespace-nowrap mb-6">TICA · EDU</span>
+          </div>
+
+          <!-- Machined Metallic Swivel Clasp & D-Ring -->
+          <div class="w-16 h-6 rounded-md brushed-metal shadow-lg border border-white/40 -mt-1 flex items-center justify-center z-10">
+            <div class="w-9 h-1.5 rounded-full bg-midnight/60"></div>
+          </div>
+          <div class="w-5 h-7 rounded-full border-[3px] border-slate-300 shadow-md -mt-1.5 z-10"></div>
+
+          <!-- Physical 3D Identity Card (No enclosing box/panel — blends into scene) -->
+          <div class="card-chassis relative w-[320px] rounded-2xl border border-white/20 bg-midnight-elevated/90 backdrop-blur-2xl p-5 -mt-2 overflow-hidden">
+            <!-- Dynamic Holographic Foil Overlay -->
+            <div id="holo-layer" class="holo-foil absolute inset-0 pointer-events-none"></div>
+
+            <!-- Card Slot Punch -->
+            <div class="w-14 h-2.5 rounded-full bg-midnight/90 border border-white/15 mx-auto mb-4"></div>
+
+            <!-- Top Credential Metadata -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[11px] tracking-widest text-electric-lavender tabular-nums">ID · EDU-2026</span>
+              <span class="font-mono text-[10px] tracking-widest uppercase px-2.5 py-0.5 rounded-full border border-electric-lavender/30 text-electric-lavender bg-violet-950/80">Educator</span>
+            </div>
+
+            <!-- Portrait with Subtle Rim Glow -->
+            <div class="relative rounded-xl overflow-hidden mb-4 aspect-[4/4] border border-white/15">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDzgDYcfh9QCqNqhIsT1BtV5gJzBff6eZOS15qwegXJDD_9iJkDcDWAs7cjV87_SBWnKmoQOC9421lfjnAngku1IVwlwgJnuAxO0p94GK6BoKeifZnNQ15FzgbIDFyDyzT2mEd02X4Tb9NVCgC9TYcNk4GJNaMbzmvvq0sRBtLaD7oUZPs-y7gPvd7Ec5wKhObe2fwz0Osuy3xeENUeb5s5-JwOJD-QsonN_PjiWalLmMi5QQSW9BE" alt="Portrait of Tica, Educator and Learning Designer" class="w-full h-full object-cover object-top">
+              <div class="absolute inset-0 bg-gradient-to-t from-midnight/70 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+
+            <!-- Identity Footer -->
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <h2 class="font-display font-bold text-2xl text-white tracking-tight leading-none">Tica.</h2>
+                <p class="font-body text-xs text-slate-300 mt-1">Curriculum &amp; Pedagogy</p>
+              </div>
+              <div class="text-right">
+                <span class="font-mono text-[10px] tracking-widest text-cyan-aura block">[CITY, COUNTRY]</span>
+                <span class="font-mono text-[10px] tracking-widest text-slate-400">VERIFIED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Interaction Cue -->
+        <p class="mt-6 inline-flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase text-slate-600 dark:text-slate-300">
+          <span class="material-symbols-outlined text-base text-violet-700 dark:text-electric-lavender" aria-hidden="true">drag_pan</span>
+          <span>Drag or tilt card to interact</span>
+        </p>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Theme Switcher
+      var html = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var icon = document.getElementById('theme-icon');
+      function sync() { icon.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode'; }
+      try {
+        var saved = localStorage.getItem('tica-hero-theme');
+        if (saved === 'light') html.classList.remove('dark');
+      } catch (e) {}
+      sync();
+      btn.addEventListener('click', function () {
+        html.classList.toggle('dark');
+        try { localStorage.setItem('tica-hero-theme', html.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+        sync();
+      });
+
+      // 3D Lanyard Physics + Dynamic Holographic Shift
+      var rig = document.getElementById('lanyard-rig');
+      var holo = document.getElementById('holo-layer');
+      var dragging = false, sx = 0, sy = 0;
+      var restZ = -4, restY = -10, restX = 4;
+
+      function setTransform(z, y, x) {
+        rig.style.transform = 'rotateZ(' + z.toFixed(2) + 'deg) rotateY(' + y.toFixed(2) + 'deg) rotateX(' + x.toFixed(2) + 'deg)';
+      }
+
+      rig.addEventListener('pointerdown', function (e) {
+        dragging = true; sx = e.clientX; sy = e.clientY;
+        rig.style.transition = 'none';
+        if (rig.setPointerCapture) rig.setPointerCapture(e.pointerId);
+      });
+
+      rig.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        var z = restZ + Math.max(-20, Math.min(20, dx * 0.12));
+        var y = restY + Math.max(-26, Math.min(26, dx * 0.20));
+        var x = restX + Math.max(-18, Math.min(18, -dy * 0.14));
+        setTransform(z, y, x);
+        holo.style.opacity = String(0.65 + Math.min(0.35, Math.abs(dx) * 0.004));
+      });
+
+      function release() {
+        if (!dragging) return;
+        dragging = false;
+        rig.style.transition = 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)';
+        setTransform(restZ, restY, restX);
+        holo.style.opacity = '1';
+      }
+
+      rig.addEventListener('pointerup', release);
+      rig.addEventListener('pointercancel', release);
+    })();
+  </script>
+
+
+</body></html>
