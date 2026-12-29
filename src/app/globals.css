@@ -1219,19 +1219,98 @@ body {
 }
 
 @media (min-width: 1024px) {
+  :root {
+    --desktop-container-max: 64rem;
+    --desktop-section-padding: clamp(4rem, 5.5vw, 6.5rem);
+  }
+
+  .container-shell {
+    width: min(100% - 3rem, var(--desktop-container-max));
+  }
+
   .portfolio-carousel .portfolio-item {
     flex-basis: calc((100% - 3rem) / 3);
   }
 
   .glass-nav {
-    max-width: 80rem;
+    max-width: var(--desktop-container-max);
+    padding-block: 0.45rem;
+  }
+
+  nav.glass-nav > a {
+    min-height: 2.25rem;
+    font-size: 1rem;
+  }
+
+  nav.glass-nav li > a {
+    min-height: 2.25rem;
+    padding-inline: 0.75rem;
   }
 
   .about-section,
   .timeline-section,
   .content-section,
   .contact-section {
-    padding-block: clamp(5rem, 7vw, 8rem);
+    padding-block: var(--desktop-section-padding);
+  }
+
+  .hero-section h1 {
+    font-size: clamp(4.25rem, 14vw, 8rem);
+  }
+
+  .hero-section h1 + p {
+    margin-top: 1.5rem;
+    font-size: 1.6rem;
+  }
+
+  .hero-section .hero-portrait-stage {
+    min-height: 34rem;
+    max-width: 29rem;
+  }
+
+  .hero-section .hero-portrait-image {
+    width: min(36vw, 27rem);
+  }
+
+  .hero-section a,
+  .hero-section button {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+  }
+
+  .about-section h2,
+  .timeline-section h2,
+  .content-section h2 {
+    font-size: clamp(2.25rem, 4vw, 3rem);
+  }
+
+  .contact-section h2 {
+    font-size: clamp(3.5rem, 6vw, 4.75rem);
+  }
+
+  .about-portrait-stage {
+    max-width: 24rem;
+  }
+
+  .about-portrait-arch {
+    width: min(100%, 20rem);
+  }
+
+  .portfolio-carousel {
+    gap: 1.25rem;
+  }
+
+  .portfolio-carousel .portfolio-item {
+    flex-basis: calc((100% - 2.5rem) / 3);
+  }
+
+  .portfolio-visual {
+    min-height: 15rem;
+  }
+
+  .portfolio-carousel-button {
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }
 
