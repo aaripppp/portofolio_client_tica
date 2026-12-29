@@ -66,7 +66,7 @@ export function Certificates() {
                 copy={copy.certificates}
                 index={index}
               />
-              <div className="mt-5">
+               <div className="certificate-copy mt-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
                   {copy.certificates.items[index].date}
                 </p>

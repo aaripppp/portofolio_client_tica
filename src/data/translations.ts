@@ -107,6 +107,9 @@ export const translations = {
       modalCategory: "Category",
       openExternal: "Open external link",
       close: "Close portfolio details",
+      carouselControls: "Selected works carousel controls",
+      previous: "Previous selected work",
+      next: "Next selected work",
       item: {
         title: "Work details pending",
         category: "Portfolio item",
@@ -282,6 +285,9 @@ export const translations = {
       modalCategory: "Kategori",
       openExternal: "Buka tautan eksternal",
       close: "Tutup detail portofolio",
+      carouselControls: "Kontrol carousel karya pilihan",
+      previous: "Karya pilihan sebelumnya",
+      next: "Karya pilihan berikutnya",
       item: {
         title: "Detail kegiatan belum tersedia",
         category: "Item portofolio",

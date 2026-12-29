@@ -1,9 +1,16 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, ExternalLink, Image as ImageIcon, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ExternalLink,
+  Image as ImageIcon,
+  X,
+} from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { portfolioEntries, type PortfolioEntry } from "@/data/portfolio";
 import { useLanguage } from "@/components/layout/language-provider";
 import { getTranslations } from "@/data/translations";
@@ -16,6 +23,19 @@ export function Portfolio() {
   const { language } = useLanguage();
   const copy = getTranslations(language);
   const [selectedEntry, setSelectedEntry] = useState<PortfolioEntry | null>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const scrollCarousel = (direction: -1 | 1) => {
+    const track = carouselRef.current;
+    const firstCard = track?.querySelector<HTMLElement>(".portfolio-item");
+
+    if (!track || !firstCard) return;
+
+    track.scrollBy({
+      left: direction * (firstCard.offsetWidth + 24),
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
 
   return (
     <section
@@ -43,9 +63,27 @@ export function Portfolio() {
               {copy.portfolio.heading}
             </h2>
           </div>
+          <div className="portfolio-carousel-controls" aria-label={copy.portfolio.carouselControls}>
+            <button
+              type="button"
+              className="portfolio-carousel-button"
+              onClick={() => scrollCarousel(-1)}
+              aria-label={copy.portfolio.previous}
+            >
+              <ArrowLeft className="size-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="portfolio-carousel-button"
+              onClick={() => scrollCarousel(1)}
+              aria-label={copy.portfolio.next}
+            >
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </button>
+          </div>
         </motion.div>
 
-        <div className="portfolio-grid mt-12 sm:mt-16">
+        <div ref={carouselRef} className="portfolio-carousel mt-12 sm:mt-16">
           {portfolioEntries.map((entry, index) => {
             const localizedEntry = localizePortfolioEntry(entry, language);
 

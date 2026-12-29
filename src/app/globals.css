@@ -150,7 +150,7 @@ body {
 }
 
 @utility container-shell {
-  width: min(100% - 2rem, 72rem);
+  width: min(100% - 2rem, 80rem);
   margin-inline: auto;
 }
 
@@ -720,6 +720,56 @@ body {
   gap: 2rem;
 }
 
+.portfolio-carousel {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  gap: 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 0.25rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.portfolio-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.portfolio-carousel .portfolio-item {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 calc((100% - 3rem) / 3);
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.portfolio-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.portfolio-carousel-button {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-surface);
+  color: var(--foreground);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.portfolio-carousel-button:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--glass-border));
+  background: var(--secondary);
+  transform: translateY(-2px);
+}
+
 .portfolio-item,
 .certificate-item {
   min-width: 0;
@@ -791,7 +841,29 @@ body {
 
 .certificate-preview,
 .certificate-empty-preview {
-  min-height: 15rem;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.certificate-item {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.certificate-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.certificate-copy h3 {
+  min-height: 3.75rem;
+}
+
+.certificate-copy p:last-child {
+  margin-top: auto;
+  padding-top: 0.5rem;
 }
 
 .content-modal-backdrop {
@@ -1049,7 +1121,6 @@ body {
 
 @media (max-width: 639px) {
   .skills-grid,
-  .portfolio-grid,
   .certificate-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1059,15 +1130,23 @@ body {
     padding: 1.25rem;
   }
 
-  .portfolio-grid,
   .certificate-grid {
     gap: 1.5rem;
   }
 
-  .portfolio-visual,
   .certificate-preview,
   .certificate-empty-preview {
-    min-height: 14rem;
+    min-height: 0;
+  }
+
+  .portfolio-carousel {
+    gap: 1rem;
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+  }
+
+  .portfolio-carousel .portfolio-item {
+    flex-basis: 86%;
   }
 
   .content-modal-backdrop {
@@ -1130,6 +1209,29 @@ body {
 
   .education-content {
     margin-top: 0.9rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .portfolio-carousel .portfolio-item {
+    flex-basis: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-carousel .portfolio-item {
+    flex-basis: calc((100% - 3rem) / 3);
+  }
+
+  .glass-nav {
+    max-width: 80rem;
+  }
+
+  .about-section,
+  .timeline-section,
+  .content-section,
+  .contact-section {
+    padding-block: clamp(5rem, 7vw, 8rem);
   }
 }
 
